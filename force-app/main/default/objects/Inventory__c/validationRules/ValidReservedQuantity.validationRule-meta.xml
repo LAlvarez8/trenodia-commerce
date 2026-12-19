@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValidReservedQuantity</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(BLANKVALUE(ReservedQuantity__c, 0) &lt; 0, BLANKVALUE(ReservedQuantity__c, 0) &gt; BLANKVALUE(QuantityOnHand__c, 0))</errorConditionFormula>
+    <errorDisplayField>ReservedQuantity__c</errorDisplayField>
+    <errorMessage>Reserved Quantity must be between zero and Quantity On Hand.</errorMessage>
+</ValidationRule>

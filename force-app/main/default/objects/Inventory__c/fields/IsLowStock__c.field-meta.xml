@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsLowStock__c</fullName>
+    <label>Is Low Stock</label>
+    <type>Checkbox</type>
+    <formula>AvailableStock__c &lt;= ReorderPoint__c &amp;&amp; AvailableStock__c &gt; 0</formula>
+    <description>True when available stock is at or below reorder point but not zero</description>
+</CustomField>

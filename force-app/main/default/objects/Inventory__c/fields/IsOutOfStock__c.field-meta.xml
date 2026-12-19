@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsOutOfStock__c</fullName>
+    <label>Is Out Of Stock</label>
+    <type>Checkbox</type>
+    <formula>AvailableStock__c &lt;= 0</formula>
+    <description>True when there is no available stock for this variant</description>
+</CustomField>

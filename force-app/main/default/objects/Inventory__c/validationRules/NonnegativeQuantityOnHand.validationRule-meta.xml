@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NonnegativeQuantityOnHand</fullName>
+    <active>true</active>
+    <errorConditionFormula>BLANKVALUE(QuantityOnHand__c, 0) &lt; 0</errorConditionFormula>
+    <errorDisplayField>QuantityOnHand__c</errorDisplayField>
+    <errorMessage>Quantity On Hand must be zero or greater.</errorMessage>
+</ValidationRule>
