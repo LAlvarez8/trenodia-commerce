@@ -2,9 +2,10 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>TotalItems__c</fullName>
     <label>Total Items</label>
-    <type>Summary</type>
-    <summaryForeignKey>CartItem__c.Cart__c</summaryForeignKey>
-    <summaryOperation>sum</summaryOperation>
-    <summaryField>Quantity__c</summaryField>
     <description>Sum of CartItem quantities</description>
+    <inlineHelpText>Automatically calculated from cart line items</inlineHelpText>
+    <type>Summary</type>
+    <summaryOperation>sum</summaryOperation>
+    <summarizedField>CartItem__c.Quantity__c</summarizedField>
+    <summaryForeignKey>CartItem__c.Cart__c</summaryForeignKey>
 </CustomField>
