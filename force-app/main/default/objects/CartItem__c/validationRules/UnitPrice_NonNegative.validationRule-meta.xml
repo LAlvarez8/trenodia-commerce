@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UnitPrice_NonNegative</fullName>
+    <active>true</active>
+    <description>Unit price cannot be negative</description>
+    <errorConditionFormula>UnitPrice__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>UnitPrice__c</errorDisplayField>
+    <errorMessage>Unit price cannot be negative.</errorMessage>
+</ValidationRule>

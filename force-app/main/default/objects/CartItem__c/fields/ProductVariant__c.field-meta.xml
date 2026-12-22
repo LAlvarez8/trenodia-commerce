@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ProductVariant__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Variant being purchased</description>
+    <label>Product Variant</label>
+    <referenceTo>ProductVariant__c</referenceTo>
+    <relationshipLabel>Cart Items</relationshipLabel>
+    <relationshipName>CartItems</relationshipName>
+    <type>Lookup</type>
+</CustomField>
