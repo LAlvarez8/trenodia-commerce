@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OrderItem__c</fullName>
+    <label>Order Item</label>
+    <referenceTo>OrderItem</referenceTo>
+    <relationshipLabel>Returns</relationshipLabel>
+    <relationshipName>Returns</relationshipName>
+    <type>Lookup</type>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <description>Specific item being returned</description>
+</CustomField>
