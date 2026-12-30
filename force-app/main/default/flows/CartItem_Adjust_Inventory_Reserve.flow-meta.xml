@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_Reserved_Quantity</name>
+        <label>Add Reserved Quantity</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Inventory.ReservedQuantity__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NewReservedQuantity</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Inventory</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Inventory_Found</name>
+        <label>Inventory Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Inventory</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_Reserved_Quantity</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <description>Adjusts reserved inventory by the quantity delta when a CartItem is updated.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>NewReservedQuantity</name>
+        <dataType>Number</dataType>
+        <expression>MAX(BLANKVALUE({!Get_Inventory.ReservedQuantity__c}, 0) + {!$Record.Quantity__c} - BLANKVALUE({!$Record__Prior.Quantity__c}, 0), 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>CartItem Adjust Inventory Reserve {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CartItem Adjust Inventory Reserve</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>FlowAi</name>
+        <value>
+            <stringValue>evolve</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Inventory</name>
+        <label>Get Inventory</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Inventory_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ProductVariant__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ProductVariant__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Inventory__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>ProductVariant__c</queriedFields>
+        <queriedFields>ReservedQuantity__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Inventory</name>
+        <label>Update Inventory</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputReference>Get_Inventory</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Inventory</targetReference>
+        </connector>
+        <object>CartItem__c</object>
+        <filterFormula>{!$Record.Quantity__c} != {!$Record__Prior.Quantity__c}</filterFormula>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
